@@ -15,7 +15,7 @@ A lightweight MCP (Model Context Protocol) server that enables AI coding assista
 - **Rich MCP Surface**: Structured (Pydantic) tool outputs, proper `ToolError` reporting, tool annotations + titles, client-side logging via `Context`, server instructions, a `config://settings` resource, reusable prompts, and `model` argument completion
 - **Stateless Operation**: No sessions, caching, or complex state management (optional conversation continuation is caller-driven)
 - **Production Ready**: Async, non-blocking execution with retries, health checks, structured JSON output (`conversation_id`, `usage`), logging, and metrics; plain-pipe print mode by default (`FORCE_TTY=false`)
-- **Secure by Default**: Path containment, directory allowlisting, query + model validation, and binary-file guards; `SKIP_PERMISSIONS` defaults to `true` so print-mode consults run (`false` + `ALLOWED_DIRS` locks down)
+- **Secure by Default**: Path containment, directory allowlisting, query + model validation, and binary-file guards; `SKIP_PERMISSIONS` defaults to `false`, so agy's approval gate stays on unless you opt out
 - **Minimal Dependencies**: Only requires `mcp>=2.0.0,<3` and Antigravity CLI
 - **Easy Deployment**: Support for both `uvx` and traditional `pip` installation
 - **Universal MCP Compatibility**: Works with Claude Code, Cursor, VS Code, Windsurf, Cline, Void, Cherry Studio, Augment, Roo Code, Zencoder, and any MCP-compatible client
@@ -71,7 +71,7 @@ All configuration is done through environment variables prefixed with `ANTIGRAVI
 |---|---|---|
 | `ANTIGRAVITY_BRIDGE_TIMEOUT` | `600` | Global timeout override (seconds) |
 | `ANTIGRAVITY_BRIDGE_DEFAULT_TIMEOUT` | `600` | Module-level default timeout |
-| `ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` | `true` | Add `--dangerously-skip-permissions`. Default **on** so consults/investigations run (agy print mode can't prompt for approvals; without it a non-trivial query bails after planning). Set `false` + `ANTIGRAVITY_BRIDGE_ALLOWED_DIRS` to lock down. |
+| `ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` | `false` | Add `--dangerously-skip-permissions`. Default **off** in this fork: agy can edit files and run tools, so skipping its approval gate is opt-in. With it off, a non-trivial query may stop after planning, because agy print mode can't prompt for approvals. If you set `true`, also set `ANTIGRAVITY_BRIDGE_ALLOWED_DIRS` and `ANTIGRAVITY_BRIDGE_SANDBOX=true`. |
 | `ANTIGRAVITY_BRIDGE_SANDBOX` | `false` | Add `--sandbox` for restricted execution |
 | `ANTIGRAVITY_BRIDGE_MODEL` | _(agy default)_ | Default model override for consult tools (slug or display name) |
 | `ANTIGRAVITY_BRIDGE_EFFORT` | _(agy default)_ | Reasoning effort (`low`, `medium`, `high`, `xhigh`, `max`) |
@@ -93,7 +93,7 @@ All configuration is done through environment variables prefixed with `ANTIGRAVI
 | `ANTIGRAVITY_BRIDGE_INLINE_HEAD_BYTES` | `65536` (64KB) | Head chunk for truncated files |
 | `ANTIGRAVITY_BRIDGE_INLINE_TAIL_BYTES` | `32768` (32KB) | Tail chunk for truncated files |
 
-> **Security note:** `ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` defaults to `true` so consults/investigations actually execute — agy's print mode cannot prompt for tool approvals, and without it a non-trivial query bails after planning (returns only the "I will…" narration). To lock the server down, set it to `false` and configure the allowlist (`ANTIGRAVITY_BRIDGE_ALLOWED_DIRS`).
+> **Security note:** `ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` defaults to `false` in this fork. agy's print mode cannot prompt for tool approvals, so with the default a non-trivial query may stop after planning (it returns only the "I will…" narration). Setting it to `true` lets those run without any approval step; if you do, also set `ANTIGRAVITY_BRIDGE_ALLOWED_DIRS` and `ANTIGRAVITY_BRIDGE_SANDBOX=true`.
 
 **Timeout example:**
 ```bash

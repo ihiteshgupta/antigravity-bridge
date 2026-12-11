@@ -107,18 +107,19 @@ def test_coerce_timeout_invalid_falls_back():
     assert cfg.coerce_timeout("bad") == 600
 
 
-def test_skip_permissions_defaults_true():
+def test_skip_permissions_defaults_false():
     import src.config as cfg
 
-    assert cfg.should_skip_permissions() is True
-
-
-def test_skip_permissions_disabled(monkeypatch):
-    import src.config as cfg
-
-    monkeypatch.setenv("ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS", "false")
     importlib.reload(cfg)
     assert cfg.should_skip_permissions() is False
+
+
+def test_skip_permissions_enabled(monkeypatch):
+    import src.config as cfg
+
+    monkeypatch.setenv("ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS", "true")
+    importlib.reload(cfg)
+    assert cfg.should_skip_permissions() is True
 
 
 def test_sandbox_defaults_false():
@@ -168,7 +169,7 @@ def test_settings_defaults():
     from src.config import load_settings
 
     s = load_settings()
-    assert s.skip_permissions is True
+    assert s.skip_permissions is False
     assert s.sandbox is False
     assert s.model == ""
     assert s.allowed_dirs == ()

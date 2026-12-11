@@ -97,7 +97,7 @@ This server runs **no network code of its own** — every request is a local
 | Strict argument checking | `ArgModelBase(extra="forbid")` | Tool schemas carry `additionalProperties: false`; unknown params raise `ToolError` server-side |
 | Binary guards | `security.is_text_file` | Inline mode skips NUL-byte-detected binaries rather than dumping them |
 | Attachment caps | `files.prepare_*` | File-count, per-file, and total-byte limits on inline payloads; count cap on `@`-command |
-| Permission skip default | `ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` | `--dangerously-skip-permissions` defaults to `true` so print-mode consults run; set `false` + `ALLOWED_DIRS` to lock down |
+| Permission skip default | `ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` | `--dangerously-skip-permissions` defaults to `false`; set `true` only with `ALLOWED_DIRS` and `SANDBOX=true` |
 | Subprocess safety | `cli._run_agy_*` | No shell, bounded timeouts, process-group teardown (no orphans), retry on transient errors only |
 | Stateless | (whole server) | No session state, no persistence, no caches of secrets |
 

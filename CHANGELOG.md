@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (Breaking)
+
+- **`ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` now defaults to `false`** in this fork (upstream 2.0.0 defaults to `true`). Skipping agy's approval gate is opt-in. With the default, a non-trivial consult may stop after planning.
+
 ## [2.0.0] - 2026-12-08
 
 ### Changed (Breaking)

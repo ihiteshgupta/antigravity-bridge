@@ -77,13 +77,13 @@ def _env_float(name: str, default: float) -> float:
 # ---------------------------------------------------------------------------
 
 DEFAULT_TIMEOUT: Final[int] = _env_int("ANTIGRAVITY_BRIDGE_DEFAULT_TIMEOUT", 600)
-# Auto-skip agy tool permission prompts. Default True: agy's print mode cannot
-# ask anyone to approve tool use, so without this a non-trivial consult or
-# investigation hits a permission gate and bails after planning (returns only
-# the "I will ..." narration, no result). Defaulting on lets consultations and
-# investigations actually run. To lock the server down, set False AND configure
-# ANTIGRAVITY_BRIDGE_ALLOWED_DIRS.
-SKIP_PERMISSIONS: Final[str] = os.getenv("ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS", "true")
+# Auto-skip agy tool permission prompts. Default False (this fork): agy is an
+# agent that can edit files and run tools, so skipping its approval gate is
+# opt-in. Trade-off: agy's print mode cannot ask anyone to approve tool use, so
+# with this off a non-trivial consult may stop after planning. Set True to let
+# those run, and pair it with ANTIGRAVITY_BRIDGE_ALLOWED_DIRS and
+# ANTIGRAVITY_BRIDGE_SANDBOX.
+SKIP_PERMISSIONS: Final[str] = os.getenv("ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS", "false")
 SANDBOX: Final[str] = os.getenv("ANTIGRAVITY_BRIDGE_SANDBOX", "false")
 
 MAX_INLINE_FILE_COUNT: Final[int] = _env_int(
@@ -248,7 +248,7 @@ def load_settings() -> Settings:
     return Settings(
         default_timeout=default_timeout,
         skip_permissions=_parse_bool(
-            os.getenv("ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS", "true")
+            os.getenv("ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS", "false")
         ),
         sandbox=_parse_bool(os.getenv("ANTIGRAVITY_BRIDGE_SANDBOX", "false")),
         model=os.getenv("ANTIGRAVITY_BRIDGE_MODEL", ""),

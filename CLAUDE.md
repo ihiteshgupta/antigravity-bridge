@@ -137,7 +137,7 @@ All environment variables prefixed with `ANTIGRAVITY_BRIDGE_`:
 |---|---|---|
 | `ANTIGRAVITY_BRIDGE_TIMEOUT` | `600` | Global timeout override (seconds) |
 | `ANTIGRAVITY_BRIDGE_DEFAULT_TIMEOUT` | `600` | Module-level default timeout |
-| `ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` | `true` | Add `--dangerously-skip-permissions`. Default **on** so consults/investigations actually run — agy print mode can't prompt for tool approvals, so without it a non-trivial query bails after planning (returns only the "I will…" narration). Set `false` **and** configure `ANTIGRAVITY_BRIDGE_ALLOWED_DIRS` to lock the server down. |
+| `ANTIGRAVITY_BRIDGE_SKIP_PERMISSIONS` | `false` | Add `--dangerously-skip-permissions`. Default **off** in this fork: agy can edit files and run tools, so skipping its approval gate is opt-in. With it off, a non-trivial query may stop after planning, because agy print mode can't prompt for approvals. If you set `true`, also set `ANTIGRAVITY_BRIDGE_ALLOWED_DIRS` and `ANTIGRAVITY_BRIDGE_SANDBOX=true`. |
 | `ANTIGRAVITY_BRIDGE_SANDBOX` | `false` | Enable sandbox mode |
 | `ANTIGRAVITY_BRIDGE_MODEL` | _(agy default)_ | Default model override (slug or display name) |
 | `ANTIGRAVITY_BRIDGE_EFFORT` | _(agy default)_ | Reasoning effort (`low`, `medium`, `high`, `xhigh`, `max`) |
